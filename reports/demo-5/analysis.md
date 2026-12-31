@@ -22,10 +22,10 @@ Số đo trong báo cáo này đến từ Node.js. Form web đo từng lần g�
 
 | RTT ms | A/server median ms | B/client median ms | Tiết kiệm ms | Request A/B |
 |---:|---:|---:|---:|---:|
-| 0 | 4.552 | 0.019 | 4.533 | 5 / 0 |
-| 200 | 220.537 | 0.005 | 220.532 | 5 / 0 |
-| 500 | 514.549 | 0.009 | 514.540 | 5 / 0 |
-| 1000 | 1009.460 | 0.005 | 1009.455 | 5 / 0 |
+| 0 | 5.025 | 0.026 | 4.999 | 5 / 0 |
+| 200 | 204.672 | 0.007 | 204.665 | 5 / 0 |
+| 500 | 501.225 | 0.006 | 501.218 | 5 / 0 |
+| 1000 | 998.601 | 0.004 | 998.596 | 5 / 0 |
 
 Dữ liệu hợp lệ (201) và email trùng (409) vẫn cần server trong cả hai chế độ. Local validation chỉ rút ngắn phản hồi cho lỗi định dạng; không làm mạng nhanh hơn hay thay thế quyết định nghiệp vụ tại server.
 
@@ -34,30 +34,30 @@ Dữ liệu hợp lệ (201) và email trùng (409) vẫn cần server trong c�
 ```text
 RTT ms | Tình huống      | Mode     | n   | Median ms | P95 ms    | Req | HTTP  | Check
 -------+----------------+----------+-----+-----------+-----------+-----+-------+------
-     0 | invalid_format | A/server |   5 |     4.552 |     8.780 |   5 | 422   | PASS
-     0 | invalid_format | B/client |   5 |     0.019 |     0.572 |   0 | local | PASS
-     0 | valid          | A/server |   5 |     4.125 |     4.473 |   5 | 201   | PASS
-     0 | valid          | B/client |   5 |     4.171 |     5.198 |   5 | 201   | PASS
-     0 | duplicate      | A/server |   5 |     4.111 |     4.247 |   5 | 409   | PASS
-     0 | duplicate      | B/client |   5 |     3.958 |     4.873 |   5 | 409   | PASS
-   200 | invalid_format | A/server |   5 |   220.537 |   237.507 |   5 | 422   | PASS
-   200 | invalid_format | B/client |   5 |     0.005 |     0.013 |   0 | local | PASS
-   200 | valid          | A/server |   5 |   223.273 |   228.167 |   5 | 201   | PASS
-   200 | valid          | B/client |   5 |   222.760 |   224.378 |   5 | 201   | PASS
-   200 | duplicate      | A/server |   5 |   218.535 |   225.233 |   5 | 409   | PASS
-   200 | duplicate      | B/client |   5 |   223.827 |   241.742 |   5 | 409   | PASS
-   500 | invalid_format | A/server |   5 |   514.549 |   518.102 |   5 | 422   | PASS
-   500 | invalid_format | B/client |   5 |     0.009 |     0.024 |   0 | local | PASS
-   500 | valid          | A/server |   5 |   506.004 |   517.482 |   5 | 201   | PASS
-   500 | valid          | B/client |   5 |   507.490 |   510.102 |   5 | 201   | PASS
-   500 | duplicate      | A/server |   5 |   514.476 |   521.366 |   5 | 409   | PASS
-   500 | duplicate      | B/client |   5 |   508.965 |   519.172 |   5 | 409   | PASS
-  1000 | invalid_format | A/server |   5 |  1009.460 |  1031.681 |   5 | 422   | PASS
-  1000 | invalid_format | B/client |   5 |     0.005 |     0.018 |   0 | local | PASS
-  1000 | valid          | A/server |   5 |  1010.652 |  1036.633 |   5 | 201   | PASS
-  1000 | valid          | B/client |   5 |  1020.388 |  1029.855 |   5 | 201   | PASS
-  1000 | duplicate      | A/server |   5 |  1009.830 |  1035.493 |   5 | 409   | PASS
-  1000 | duplicate      | B/client |   5 |   990.883 |  1005.083 |   5 | 409   | PASS
+     0 | invalid_format | A/server |   5 |     5.025 |     9.624 |   5 | 422   | PASS
+     0 | invalid_format | B/client |   5 |     0.026 |     0.201 |   0 | local | PASS
+     0 | valid          | A/server |   5 |     4.141 |     4.848 |   5 | 201   | PASS
+     0 | valid          | B/client |   5 |     3.436 |     4.209 |   5 | 201   | PASS
+     0 | duplicate      | A/server |   5 |     3.587 |     3.856 |   5 | 409   | PASS
+     0 | duplicate      | B/client |   5 |     3.659 |     3.883 |   5 | 409   | PASS
+   200 | invalid_format | A/server |   5 |   204.672 |   210.920 |   5 | 422   | PASS
+   200 | invalid_format | B/client |   5 |     0.007 |     0.012 |   0 | local | PASS
+   200 | valid          | A/server |   5 |   210.035 |   220.457 |   5 | 201   | PASS
+   200 | valid          | B/client |   5 |   209.600 |   215.488 |   5 | 201   | PASS
+   200 | duplicate      | A/server |   5 |   220.677 |   223.643 |   5 | 409   | PASS
+   200 | duplicate      | B/client |   5 |   209.750 |   215.069 |   5 | 409   | PASS
+   500 | invalid_format | A/server |   5 |   501.225 |   519.868 |   5 | 422   | PASS
+   500 | invalid_format | B/client |   5 |     0.006 |     0.015 |   0 | local | PASS
+   500 | valid          | A/server |   5 |   499.227 |   509.745 |   5 | 201   | PASS
+   500 | valid          | B/client |   5 |   503.801 |   516.390 |   5 | 201   | PASS
+   500 | duplicate      | A/server |   5 |   504.333 |   520.529 |   5 | 409   | PASS
+   500 | duplicate      | B/client |   5 |   504.328 |   515.185 |   5 | 409   | PASS
+  1000 | invalid_format | A/server |   5 |   998.601 |  1009.919 |   5 | 422   | PASS
+  1000 | invalid_format | B/client |   5 |     0.004 |     0.017 |   0 | local | PASS
+  1000 | valid          | A/server |   5 |  1000.588 |  1015.089 |   5 | 201   | PASS
+  1000 | valid          | B/client |   5 |  1008.915 |  1026.343 |   5 | 201   | PASS
+  1000 | duplicate      | A/server |   5 |  1003.553 |  1010.222 |   5 | 409   | PASS
+  1000 | duplicate      | B/client |   5 |  1004.143 |  1029.744 |   5 | 409   | PASS
 ```
 
 ## Liên hệ 8 giả định sai của Peter Deutsch
